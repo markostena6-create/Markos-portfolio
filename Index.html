@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markos Tena | Portfolio</title>
+<style>
+/* BODY & DARK MODE */
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  background:#f4f4f4;
+  transition:0.4s;
+  color:#333;
+}
+.dark{background:#121212;color:white;}
+
+/* PARTICLES */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;}
+
+/* NAVIGATION */
+nav{background:#222;color:white;padding:10px;text-align:center;}
+nav a{color:white;margin:0 15px;text-decoration:none;font-weight:bold;}
+nav a:hover{color:yellow;}
+
+/* DARK MODE BUTTON */
+.toggle{position:fixed;top:15px;right:15px;background:#4CAF50;padding:10px;border:none;color:white;cursor:pointer;border-radius:5px;}
+
+/* SECTIONS */
+section{padding:60px 20px;}
+
+/* SIDE-BY-SIDE CONTAINER */
+.container{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;}
+
+/* PHOTO */
+.photo{width:200px;border-radius:20px;border:4px solid #4CAF50;cursor:pointer;transition:0.4s;}
+.photo:hover{transform:rotateY(180deg) scale(1.05);}
+
+/* TEXT BOX */
+.text{
+  max-width:500px;
+  text-align:left;
+  padding:20px;
+  border:2px solid #4CAF50;
+  border-radius:15px;
+  box-shadow:0 0 20px #4CAF50, 0 0 40px rgba(0,255,0,0.3) inset;
+  background: rgba(255,255,255,0.1);
+}
+
+/* HOME SECTION */
+#home{
+  padding:120px 20px 100px 20px;  /* More space on top and bottom */
+  text-align:center;
+}
+#home .container{
+  gap:60px;  /* Larger gap between photo and text */
+  margin-top:30px;
+}
+
+/* SKILL BAR */
+.skill{margin:15px 0;}
+.skill-name{font-weight:bold;}
+.bar{height:12px;background:#ddd;border-radius:10px;overflow:hidden;}
+.progress{height:12px;background:#4CAF50;width:0;transition:1s;}
+
+/* PROJECT */
+.project-gallery{display:flex;flex-direction:column;gap:20px;}
+.project-gallery img{width:100%;border-radius:10px;}
+
+/* CONTACT FORM */
+form{display:flex;flex-direction:column;gap:10px;max-width:400px;margin:auto;}
+input,textarea{padding:10px;border-radius:5px;border:none;}
+button{padding:10px;background:#4CAF50;border:none;color:white;cursor:pointer;border-radius:5px;}
+
+/* FOOTER */
+footer{background:#222;color:white;text-align:center;padding:15px;}
+
+/* WELCOME TEXT ROTATION + ITALIC */
+#welcome span{
+  display:inline-block;
+  text-shadow: 2px 2px 8px rgba(0,0,255,0.7);
+  font-style: italic;
+}
+@keyframes rotateText {
+  0%{transform: rotateY(0deg);}
+  50%{transform: rotateY(360deg);}
+  100%{transform: rotateY(360deg);}
+}
+.rotate-welcome{
+  animation: rotateText 2s ease-in-out forwards;
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<button class="toggle" onclick="toggleDark()">Dark / Light</button>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Project</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <h1 id="welcome"></h1>
+  <div class="container">
+    <img src="wwww.jpg" class="photo" id="profilePhoto">
+    <div class="text">
+      <h3>About This Portfolio</h3>
+      <p>Hello! I am <b>Markos Tena</b>, a third-year Computer Science student.</p>
+      <p>This portfolio highlights my main project, "Online Movie Ticket Booking System," and demonstrates my programming skills, courses, and professional approach.</p>
+      <p>I enjoy exploring new technologies, building functional software, and creating visually appealing websites. I aim to become a professional software developer and contribute innovative solutions to real-world problems.</p>
+
+      <button onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})"
+        style="margin-top:30px; padding:12px 20px; font-weight:bold; background:#4CAF50; color:white; border:none; border-radius:5px; cursor:pointer;">
+        View Project 🚀
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <div class="container">
+    <img src="Image_1744075134200.png" class="photo">
+    <div class="text">
+      <p>I am a passionate Computer Science student with a focus on web development, database design, and programming challenges.</p>
+      <p>My learning approach is continuous practice, building real-world applications, and understanding software engineering best practices.</p>
+      <p>I enjoy problem-solving, teamwork, and contributing to projects that provide real value. This includes developing intuitive software interfaces, robust backend systems, and scalable applications.</p>
+      <p>By experimenting with new technologies, I improve my coding skills and stay up-to-date with modern software development trends.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="container">
+    <img src="Snapchat-1380573374.jpg" class="photo">
+    <div class="text">
+      <h3>Python Programming</h3>
+      <p>Used for backend development, automation, and solving complex problems. Familiar with loops, functions, modules, and data structures.</p>
+      <div class="skill"><div class="skill-name">Python</div><div class="bar"><div class="progress" style="width:85%"></div></div></div>
+
+      <h3>Java Programming</h3>
+      <p>Mastered Object-Oriented Programming concepts, including classes, objects, inheritance, polymorphism, and encapsulation.</p>
+      <div class="skill"><div class="skill-name">Java</div><div class="bar"><div class="progress" style="width:75%"></div></div></div>
+
+      <h3>HTML & CSS</h3>
+      <p>Designed responsive websites, layouts, and creative UI components using Flexbox and Grid systems.</p>
+      <div class="skill"><div class="skill-name">HTML & CSS</div><div class="bar"><div class="progress" style="width:90%"></div></div></div>
+
+      <h3>Database / SQL</h3>
+      <p>Created databases, wrote queries, and managed data effectively for web and desktop applications.</p>
+      <div class="skill"><div class="skill-name">SQL</div><div class="bar"><div class="progress" style="width:80%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="projects">
+  <h2>Project</h2>
+  <div class="container">
+    <img src="Yadelew.jpg" class="photo">
+    <div class="text">
+      <div class="project-gallery">
+        <div>
+          <h3>🎬 Welcome to Our Online Movie Ticket Booking System!</h3>
+          <p>This is a fully functional online movie ticket booking system where users can:</p>
+          <ul>
+            <li>Browse currently showing movies and view detailed information about each movie.</li>
+            <li>Select preferred seats using an interactive seating chart.</li>
+            <li>Book tickets online and receive confirmation for their bookings.</li>
+            <li>Register and manage their accounts to keep track of bookings.</li>
+          </ul>
+          <p>The admin panel allows managing movies, schedules, theaters, and user bookings efficiently. It ensures smooth operation of the entire system.</p>
+          <p><b>Technologies Used:</b> Java (backend), MySQL (database), HTML/CSS (frontend).</p>
+          <p>This project demonstrates my abilities in backend logic, database management, and frontend integration to create a complete software solution.</p>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Me</h2>
+  <p>If you want to collaborate, ask questions, or learn more about my work, feel free to contact me.</p>
+  <div class="container">
+    <img src="Mmmm.jpg" class="photo">
+    <form>
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <textarea placeholder="Your Message"></textarea>
+      <button>Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>© 2026 Markos Tena</footer>
+
+<script>
+// Dark/Light mode
+function setDarkMode(isDark){
+  if(isDark){document.body.classList.add("dark");}
+  else{document.body.classList.remove("dark");}
+  localStorage.setItem("darkMode", isDark);
+}
+function toggleDark(){setDarkMode(!document.body.classList.contains("dark"));}
+window.addEventListener("load", ()=>{
+  const saved = localStorage.getItem("darkMode");
+  setDarkMode(saved==="true");
+});
+
+// Particles
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+let particles=[]; for(let i=0;i<100;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*3});}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height); ctx.fillStyle="rgba(0,150,255,0.7)";
+  particles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();p.y+=0.5;if(p.y>canvas.height)p.y=0;}); requestAnimationFrame(draw);}
+draw();
+
+// Rainbow welcome text with rotation & italics
+let welcomeText = "WELCOME TO MARKOS PORTFOLIO";
+let i = 0; let colors = ["#ff0000","#00ff00","#0000ff","#ff9800","#9c27b0"];
+function typeWriter(){if(i<welcomeText.length){
+    let span = document.createElement("span"); span.innerText = welcomeText.charAt(i);
+    span.style.color = colors[i % colors.length]; span.classList.add("rotate-welcome");
+    document.getElementById("welcome").appendChild(span); i++; setTimeout(typeWriter,120);
+} else {
+    let spans = document.querySelectorAll("#welcome span"); spans.forEach(span=>span.classList.remove("rotate-welcome"));
+}}
+typeWriter();
+
+// 3D hover profile photo
+let profilePhoto = document.getElementById("profilePhoto");
+profilePhoto.addEventListener("mousemove", (e)=>{
+  let rect = profilePhoto.getBoundingClientRect();
+  let x = e.clientX - rect.left; let y = e.clientY - rect.top;
+  let centerX = rect.width/2; let centerY = rect.height/2;
+  let rotateY = ((x-centerX)/centerX)*15; let rotateX = -((y-centerY)/centerY)*15;
+  profilePhoto.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg) scale(1.1)`;
+});
+profilePhoto.addEventListener("mouseleave", ()=>{profilePhoto.style.transform="rotateY(0deg) rotateX(0deg) scale(1)";});
+</script>
+
+</body>
+</html>
